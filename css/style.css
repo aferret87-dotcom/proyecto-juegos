@@ -1,0 +1,277 @@
+#welcome-screen {
+  background-image: url('../assets/images/Fondo\ de\ bienvenida.jpg');
+  /* Ajusta la ruta según tu carpeta */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 10vh;
+  color: white;
+  /* Opcional: mejora contraste del texto */
+}
+
+#grid {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+#grid .card {
+  aspect-ratio: 1 / 1;
+  /* mantiene cuadrado */
+  width: 100%;
+  /* ocupa todo el espacio de la celda */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(1rem + 1vw);
+  /* texto escala con pantalla */
+}
+
+.card-list {
+  margin: 0 auto;
+  max-width: 600px;
+  padding: 1rem;
+}
+
+.card-list .card {
+  font-size: 1.5rem;
+  height: 80px;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.card-list .card.matched {
+  background-color: #d4edda;
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.card {
+  width: 100%;
+  height: 100px;
+  perspective: 1000px;
+  border: none;
+  background: transparent;
+  padding-bottom: 100;
+  /*para hacer la carta cuadrada*/
+  aspect-ratio: 1 / 1;
+  position: relative;
+
+}
+
+.card.matched {
+  background-color: #d4edda;
+  border-color: green;
+  color: green;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s;
+  transform-style: preserve-3d;
+  position: absolute;
+}
+
+.card.revealed .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border: 1px solid green;
+  border-radius: 6px;
+}
+
+.card-front {
+  background-image: url('../assets/images/spades.webp');
+  /* o un color si no tienes imagen */
+  background-size: cover;
+  background-color: #ccc;
+}
+
+.card-back {
+  background-color: whitesmoke;
+  transform: rotateY(180deg);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border: 1px solid green;
+  border-radius: 6px;
+}
+
+.card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.end-screen {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+
+#operations-container {
+  background-image: url('../assets/images/abstractvectores.jpg');
+  background-size: cover;
+  background-position: top;
+  background-repeat: no-repeat;
+  padding: 2rem;
+  border-radius: 12px;
+  color: white;
+  text-shadow: 2px 2px 4px black;
+  min-height: 100px;
+
+}
+/*Lo que encontre para mejorar los colores de operaciones despues de que la clase de bootstrap que estoy usando sea tan azul que hace que queden mas oscuros*/
+#game-container.operations,
+#game-container.operations h2,
+#game-container.operations p,
+#game-container.operations span {
+  color: white !important;
+}
+#game-container.operations .btn {
+  color: white;
+  border-color: white;
+}
+
+#game-container.operations .btn:hover {
+  background-color: white;
+  color: black;
+}
+
+
+
+#trivia-container {
+  background-image: url('../assets/images/chess-3526451_1280.jpg');
+  /* ruta de tu imagen */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+  min-height: 400px;
+  /* tamaño suficiente */
+  position: relative;
+  min-height: 100px;
+  font-size: xx-large;
+}
+
+
+#back-to-menu:hover {
+  background-color: grey;
+
+  color: white;
+  transform: scale(1.05);
+  /* efecto de agrandamiento */
+}
+
+#game-menu button {
+
+  font-size: 1.5rem;
+  /* Texto más grande */
+  padding: 1rem 1rem;
+  /* Botones más altos y anchos */
+  border-radius: 6px;
+  /* Bordes redondeados */
+  color: aliceblue;
+}
+
+#game-menu {
+  width: 100vw;
+  height: 100vh;
+  /* Ocupa toda la altura de la ventana */
+  display: flex;
+  /* Flexbox para centrar */
+  flex-direction: column;
+  justify-content: center;
+  /* Centra verticalmente */
+  align-items: center;
+  /* Centra horizontalmente */
+  background-size: cover;
+  background-position: center;
+  color: aliceblue;
+  background-position: url('../assets/images/abstractvectores.jpg');
+  background-size: cover;
+  ;
+}
+
+.memory-background {
+  background-image: url('../assets/images/abstractvectores.jpg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+}
+
+.trivia-background {
+  background-image: url('../assets/images/lines-64254_1280.jpg');
+  background-size: cover;
+  background-position: center;
+  min-height: 80vh;
+}
+
+#game-container {
+  position: relative;
+  /* para que confeti y explosiones queden dentro */
+  width: 100%;
+  max-width: 900px;
+  /* opcional, para pantallas grandes */
+  margin: auto;
+  font-size: xx-large;
+}
+
+
+#back-button {
+  position: fixed;
+  bottom: 0px;
+  /* distancia desde la parte inferior */
+  left: 20px;
+  /* distancia desde la parte izquierda */
+  z-index: 100;
+  /* para que quede por encima del contenido */
+}
+
+
+body {
+  background-image: url("../assets/images/Fondo\ de\ bienvenida.jpg");
+  background-size: cover;
+  /* cubre toda la pantalla */
+  background-repeat: no-repeat;
+  /* que no se repita */
+  background-attachment: fixed;
+  /* que se mantenga fija al hacer scroll */
+  background-position: center;
+  /* centrada */
+  color: inherit;
+}

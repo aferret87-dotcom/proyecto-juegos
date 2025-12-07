@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Juegos</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <!-- Para usar clases bootstrap-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <!-- Animate.css para animaciones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+</head>
+
+<body>
+  <!-- Encabezado fijo -->
+  <header class="fixed-top bg-dark text-white p-2 d-flex justify-content-between align-items-center">
+    <!-- clases bootstrap-->
+    <span id="player-name" class="fw-bold ms-3"></span>
+    <span id="score" class="ms-3"></span> <!-- ← Aquí se mostrará el marcador -->
+    <button id="view-scoreboard" class="btn btn-outline-light btn-sm me-3">Marcador</button>
+  </header>
+
+  <!-- Pantalla de bienvenida -->
+  <main id="welcome-screen"
+    class="vh-100 d-flex flex-column justify-content-center align-items-center text-center px-3">
+    <h1 class="mb-4">Bienvenido al Portal de Juegos</h1>
+    <form id="name-form" class="w-100" style="max-width: 400px;">
+      <div class="mb-3">
+        <label for="username" class="form-label">Ingresa tu nombre:</label>
+        <input type="text" id="username" class="form-control" required />
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Comenzar</button>
+    </form>
+  </main>
+
+  <!-- Menú principal de juegos -->
+  <section id="game-menu" class="container text-center mt-5 d-none">
+    <h2 class="mb-4">Selecciona un juego</h2>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <button class="btn btn-success" onclick="showMemoryOptions()">Memoria</button>
+      <button class="btn btn-warning" onclick="loadGame('trivia')">Trivias</button>
+      <button class="btn btn-info" onclick="loadGame('operations')">Operaciones</button>
+    </div>
+
+    <!-- Opciones de configuración para el juego de memoria -->
+    <div id="memory-options" class="mt-4 d-none">
+      <h4>Configura tu partida de Memoria</h4>
+      <div class="row justify-content-center">
+        <div class="col-md-4">
+          <label for="mode" class="form-label">Modo:</label>
+          <select id="mode" class="form-select">
+            <option value="numeric">Numérico</option>
+            <option value="graphic">Gráfico</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="difficulty" class="form-label">Dificultad:</label>
+          <select id="difficulty" class="form-select">
+            <option value="easy">Fácil</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </div>
+      </div>
+      <button id="start-memory" class="btn btn-primary mt-3">Iniciar Memoria</button>
+    </div>
+  </section>
+
+  <!-- Contenedor dinámico para cargar el juego -->
+  <section id="game-container" class="container mt-5 position-relative">
+    <!-- Aquí se cargan los juegos dinámicamente -->
+  <canvas id="confetti-canvas" class="position-fixed top-0 start-0 w-100 h-100" style="pointer-events:none;"></canvas>
+</section>
+
+ 
+  <!-- Modal del marcador -->
+  <div class="modal fade" id="scoreboard-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Marcador</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Juego</th>
+                <th>Intentos</th>
+                <th>Victorias</th>
+                <th>Derrotas</th>
+              </tr>
+            </thead>
+            <tbody id="scoreboard-data"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="text-center mt-5">
+    <p>© 2025 Juegos Educativos</p>
+  </footer>
+
+  <!-- Scripts -->
+
+  <!--librería para confeti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script type="module" src="js/scoreboard.js"></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>

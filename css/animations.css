@@ -1,0 +1,40 @@
+.card-flip {
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+
+.fullscreen-game {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #f8f9fa;
+  z-index: 999;
+  overflow-y: auto;
+  padding: 2rem;
+}
+/* Animación GANAR */
+.anim-win {
+  font-size: 150px;
+  text-align: center;
+  animation: parpadeo 1s infinite alternate;
+}
+
+@keyframes brillo {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Animación PERDER */
+.anim-loss {
+  font-size: 150px;
+  text-align: center;
+  animation: parpadeo 0.8s infinite alternate;
+}
+@keyframes parpadeo {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
